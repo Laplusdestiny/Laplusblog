@@ -4,24 +4,23 @@
 	"build": {
 		"dockerfile": "Dockerfile"
 	},
-
 	// Next.js の開発サーバー (npm run dev)
-	"forwardPorts": [3000],
+	"forwardPorts": [
+		3000
+	],
 	"portsAttributes": {
 		"3000": {
 			"label": "Next.js",
 			"onAutoForward": "notify"
 		}
 	},
-
 	// node_modules を名前付きボリュームに置き、ホスト側(WSL)とのファイル同期を避けて高速化する
 	"mounts": [
-		"source=laplusblog-node_modules,target=${containerWorkspaceFolder}/node_modules,type=volume"
+		"source=laplusblog-node_modules,target=${containerWorkspaceFolder}/node_modules,type=volume",
+		"source=claude-code-config,target=/home/node/.claude,type=volume"
 	],
-
 	// ボリュームは root 所有で作成されるため、node ユーザーに渡してから依存を入れる
 	"postCreateCommand": "sudo chown node:node node_modules && npm ci",
-
 	"customizations": {
 		"vscode": {
 			"extensions": [
@@ -39,8 +38,12 @@
 				"GitHub.copilot-chat",
 				"MS-CEINTL.vscode-language-pack-ja",
 				"oderwat.indent-rainbow",
-				"PKief.material-icon-theme"
+				"PKief.material-icon-theme",
+				"Anthropic.claude-code"
 			]
 		}
-	}
+	},
+	"containerEnv": {
+		"CLAUDE_CONFIG_DIR": "/home/node/.claude"
+	},
 }
