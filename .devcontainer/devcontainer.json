@@ -4,6 +4,10 @@
 	"build": {
 		"dockerfile": "Dockerfile"
 	},
+	// GitHub CLI (gh)。PR の作成などに使う
+	"features": {
+		"ghcr.io/devcontainers/features/github-cli:1": {}
+	},
 	// Next.js の開発サーバー (npm run dev)
 	"forwardPorts": [
 		3000
